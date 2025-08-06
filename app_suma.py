@@ -1,4 +1,5 @@
 from tkinter import *
+from tkinter import messagebox  # Necesario para mostrar diálogos
 
 # -----------------------------
 # funciones de la app 
@@ -17,14 +18,17 @@ def sumar():
         t_resultados.insert(END, "Error: valores no válidos")
 
 def borrar():
+    # Limpia los valores y resultados sin cerrar la app
     a.set("")
     b.set("")
     c.set(0)
     t_resultados.delete("1.0", END)
 
 def salir():
-    ventana_principal.destroy()
-
+    # Muestra confirmación antes de cerrar
+    respuesta = messagebox.askokcancel("Confirmación", "La app se cerrará. ¿Deseas continuar?")
+    if respuesta:
+        ventana_principal.destroy()
 
 # -----------------------------
 # ventana principal de la app
@@ -94,12 +98,12 @@ img_bt_sumar = PhotoImage(file="img/boton_sumar.png")
 bt_sumar = Button(frame_2, image=img_bt_sumar, width=105, height=105, command=sumar)
 bt_sumar.place(x=116, y=7)
 
-# Botón para borrar
+# Botón para borrar (solo limpia los campos)
 img_bt_borrar = PhotoImage(file="img/boton_borrar.png")
 bt_borrar = Button(frame_2, image=img_bt_borrar, width=105, height=105, command=borrar)
 bt_borrar.place(x=337, y=7)
 
-# Botón para salir
+# Botón para salir (muestra confirmación)
 img_bt_salir = PhotoImage(file="img/boton_salir.png")
 bt_salir = Button(frame_2, image=img_bt_salir, width=105, height=105, command=salir)
 bt_salir.place(x=558, y=7)
